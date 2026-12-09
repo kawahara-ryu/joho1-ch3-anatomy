@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>コンピュータ解体新書 ～五大装置とCPUクロック実験室～ | 高校「情報I」第3章 体験ラボ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./lego-suite.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- フラッシュ＆コールアウト -->
+    <div id="bp-flash" class="bp-flash" aria-hidden="true"></div>
+    <div id="judge-callout" class="judge-callout" aria-live="polite">
+        <div id="judge-main" class="judge-main">⚙️ ASSEMBLY OK!!</div>
+        <div id="judge-sub" class="judge-sub">+350 PT</div>
+    </div>
+
+    <div class="bp-shell">
+        <!-- トップHUD -->
+        <header class="bp-hud">
+            <div class="hud-left">
+                <span class="bp-pill">⚙️ BLUEPRINT // CH.3</span>
+                <div class="hud-title-wrap">
+                    <div class="hud-title">コンピュータ解体新書 ～五大装置とCPUクロック実験室～</div>
+                    <div class="hud-specs mono">5 COMPONENTS · MEMORY HIERARCHY · CPU FETCH-EXEC · 2026本試験対応</div>
+                </div>
+            </div>
+
+            <div class="hud-meters">
+                <div class="hud-stat">
+                    <small>SCORE</small>
+                    <strong id="hud-score" class="mono">0</strong>
+                </div>
+                <div class="hud-stat">
+                    <small>STEP</small>
+                    <strong id="hud-progress" class="mono">0 / 4</strong>
+                </div>
+                <div class="hud-stat role-stat">
+                    <small>RANK</small>
+                    <strong id="hud-job">時給1,100円 基板見習い</strong>
+                </div>
+            </div>
+
+            <nav class="hud-actions" aria-label="解体新書ツール">
+                <button type="button" class="hud-btn" id="btn-to-title">🏠 表紙</button>
+                <button type="button" class="hud-btn btn-gold" id="btn-open-mock">📋 共通テスト演習</button>
+                <button type="button" class="hud-btn btn-pink" id="btn-open-hub">🔥 特訓＆推し</button>
+                <button type="button" class="hud-btn" id="btn-open-memo">📝 メモ</button>
+                <button type="button" class="hud-btn" id="btn-open-proj">📺 投影</button>
+                <button type="button" class="hud-btn" id="btn-open-guide">📖 虎の巻</button>
+                <button type="button" class="hud-btn" id="btn-toggle-bgm">🎵 BGM:OFF</button>
+                <button type="button" class="hud-btn is-on" id="btn-toggle-se">🔊 SE:ON</button>
+            </nav>
+        </header>
+
+        <!-- ========== 1. タイトル画面 ========== -->
+        <section id="screen-title" class="screen active">
+            <div class="title-card">
+                <div class="title-visual-col">
+                    <div class="bp-frame">
+                        <span class="bp-badge mono">FIG.01 // CPU = CONTROL + ALU</span>
+                        <img src="./computer_anatomy.png" alt="解体技師猫とスチームCPUロボのコンピュータ解体新書" class="hero-img">
+                    </div>
+
+                    <div class="mascot-talk">
+                        <div class="avatar-ring">
+                            <img src="./anatomy_avatar.jpg" alt="解体技師猫" class="avatar-img">
+                            <span class="avatar-acc js-char-acc"></span>
+                        </div>
+                        <div class="talk-bubble">
+                            <div class="talk-name">🔧 主任メカニック・解体技師猫（<span class="js-char-job">時給1,100円 基板見習い</span>）</div>
+                            <p>「ロボットのお腹を開けたらCPUと記憶装置の配線がぐちゃぐちゃだニャ…早く4工程組み立ててコタツで14時間寝たいニャ…」</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="title-info-col">
+                    <div class="tag-row">
+                        <span class="tag-pill cyan">🧩 五大装置・データ＆制御線</span>
+                        <span class="tag-pill orange">💾 記憶階層＆キャッシュ</span>
+                        <span class="tag-pill lime">⚡ CPUクロック実演</span>
+                    </div>
+                    <h1 class="main-logo">
+                        <span class="logo-sub">高校「情報I」第3章 体験シミュレーター＆演習</span>
+                        コンピュータ解体新書<br><span class="bp-gradient">五大装置とCPUクロック実験室</span>
+                    </h1>
+                    <p class="lead-copy">
+                        パーツ仕分け回路図・データ＆制御フロー・記憶階層トレードオフ・CPU内部の<code>3 + 5 = 8</code>ステップ実行を<strong>解体して体感</strong>！2026共通テスト本試験（主記憶vs補助記憶）も一撃攻略！
+                    </p>
+
+                    <button type="button" class="cta-start pulse-glow" id="btn-start-lab">
+                        🔧 解体＆組み立てワークショップを開始する（全4工程）
+                    </button>
+
+                    <div class="title-quick-grid">
+                        <button type="button" class="quick-btn gold" id="btn-title-mock">📋 共通テスト演習(2類題)</button>
+                        <button type="button" class="quick-btn pink" id="btn-title-redpen">🖍️ 勘違い赤ペン添削</button>
+                        <button type="button" class="quick-btn cyan" id="btn-title-speed">⚡ 60秒スピード検定</button>
+                        <button type="button" class="quick-btn lime" id="btn-title-wardrobe">👗 着せ替え＆実績</button>
+                    </div>
+
+                    <div class="title-mini-note">
+                        <span>🎯 2026本試験問1a・2024/2025進研模試・教科書p.20-23対応</span>
+                        <span>🎵 BGM: 魔王魂</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 2. メイン体験解体画面 ========== -->
+        <section id="screen-lab" class="screen">
+            <div class="stage-tabs" role="tablist">
+                <button type="button" class="stage-tab active" data-stage="1" id="tab-stage-1">
+                    <span class="st-num">1</span>
+                    <span class="st-lbl">五大装置仕分け</span>
+                    <span class="st-mark" id="mark-s1">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="2" id="tab-stage-2">
+                    <span class="st-num">2</span>
+                    <span class="st-lbl">データ＆制御流</span>
+                    <span class="st-mark" id="mark-s2">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="3" id="tab-stage-3">
+                    <span class="st-num">3</span>
+                    <span class="st-lbl">記憶階層＆2026本</span>
+                    <span class="st-mark" id="mark-s3">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="4" id="tab-stage-4">
+                    <span class="st-num">4</span>
+                    <span class="st-lbl">CPUクロック実行</span>
+                    <span class="st-mark" id="mark-s4">未</span>
+                </button>
+            </div>
+
+            <div class="lab-workspace">
+                <!-- 左ペイン：青写真ライブ回路図 / 記憶階層 / CPU実行ボード -->
+                <div class="lab-left">
+                    <!-- VIEW A: STAGE 1 & 2 共用 五大装置ライブ回路図 -->
+                    <div class="bp-board" id="board-five">
+                        <div class="board-head">
+                            <span class="board-badge mono" id="five-badge">BLUEPRINT // 五大装置ライブ回路図</span>
+                            <div class="legend-row">
+                                <span class="leg-item data">━ データ流</span>
+                                <span class="leg-item ctrl">┄ 制御(命令)流</span>
+                            </div>
+                        </div>
+
+                        <div class="arch-grid">
+                            <!-- 左列：入力 -->
+                            <div class="dev-node node-in" id="node-in">
+                                <div class="dev-head">📥 入力装置</div>
+                                <div class="dev-chips" id="chips-in"><span class="empty-chip">未装着</span></div>
+                            </div>
+
+                            <!-- 中央列：CPU + 記憶 -->
+                            <div class="arch-center">
+                                <div class="cpu-box">
+                                    <div class="cpu-tag mono">CPU（中央処理装置）</div>
+                                    <div class="cpu-inner">
+                                        <div class="dev-node node-ctrl" id="node-ctrl">
+                                            <div class="dev-head">🎛️ 制御装置</div>
+                                            <div class="dev-chips" id="chips-ctrl"><span class="empty-chip">未装着</span></div>
+                                        </div>
+                                        <div class="dev-node node-alu" id="node-alu">
+                                            <div class="dev-head">🧮 演算装置</div>
+                                            <div class="dev-chips" id="chips-alu"><span class="empty-chip">未装着</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bus-arrow mono">▲ 制御線(赤) / データ双方向(青) ▼</div>
+
+                                <div class="dev-node node-mem" id="node-mem">
+                                    <div class="dev-head">💾 記憶装置（主記憶RAM ⇄ 補助記憶SSD/HDD）</div>
+                                    <div class="dev-chips" id="chips-mem"><span class="empty-chip">未装着</span></div>
+                                </div>
+                            </div>
+
+                            <!-- 右列：出力 -->
+                            <div class="dev-node node-out" id="node-out">
+                                <div class="dev-head">📤 出力装置</div>
+                                <div class="dev-chips" id="chips-out"><span class="empty-chip">未装着</span></div>
+                            </div>
+                        </div>
+
+                        <div class="board-foot mono" id="five-foot">
+                            💡 入力→主記憶⇄演算→主記憶→出力 がデータの流れ！制御装置は全装置へ命令を出す！
+                        </div>
+                    </div>
+
+                    <!-- VIEW B: STAGE 3 記憶階層ピラミッド -->
+                    <div class="bp-board hidden" id="board-mem">
+                        <div class="board-head">
+                            <span class="board-badge mono">BLUEPRINT // 記憶階層（速度 vs 容量トレードオフ）</span>
+                            <span class="board-stat mono" id="mem-visited-lbl">確認済：1 / 4</span>
+                        </div>
+
+                        <div class="pyramid-list" id="pyramid-list">
+                            <button type="button" class="pyr-tier active" data-tier="0">
+                                <span>① レジスタ（CPU内部）</span><small class="mono">超高速 / 数十B / 揮発性</small>
+                            </button>
+                            <button type="button" class="pyr-tier" data-tier="1">
+                                <span>② キャッシュメモリ（L1→L2→L3）</span><small class="mono">高速 / 数MB / 揮発性</small>
+                            </button>
+                            <button type="button" class="pyr-tier" data-tier="2">
+                                <span>③ 主記憶装置（メインメモリ RAM）</span><small class="mono">中速 / 数GB / 揮発性</small>
+                            </button>
+                            <button type="button" class="pyr-tier" data-tier="3">
+                                <span>④ 補助記憶装置（SSD / HDD）</span><small class="mono">低速 / 数TB / 不揮発性</small>
+                            </button>
+                        </div>
+
+                        <div class="mem-gauges">
+                            <div class="mg-row">
+                                <span class="mg-lbl">読み書き速度</span>
+                                <div class="mg-track"><div class="mg-fill speed" id="mg-speed" style="width:100%;"></div></div>
+                                <strong id="mg-speed-txt" class="mono">最速</strong>
+                            </div>
+                            <div class="mg-row">
+                                <span class="mg-lbl">記憶容量</span>
+                                <div class="mg-track"><div class="mg-fill cap" id="mg-cap" style="width:12%;"></div></div>
+                                <strong id="mg-cap-txt" class="mono">極小</strong>
+                            </div>
+                        </div>
+                        <div class="board-foot" id="mem-detail-foot">
+                            ⚡ レジスタ：CPU内部で計算に直結する超高速メモリ。電源を切ると消える（揮発性）。
+                        </div>
+                    </div>
+
+                    <!-- VIEW C: STAGE 4 CPUクロック実行ボード（教科書p.23 3+5=8） -->
+                    <div class="bp-board hidden" id="board-cpu">
+                        <div class="board-head">
+                            <span class="board-badge mono">BLUEPRINT // CPU命令実行サイクル（3 + 5 = 8）</span>
+                            <span class="board-stat mono" id="cpu-clk-lbl">CLOCK: 0 / 5</span>
+                        </div>
+
+                        <div class="cpu-sim-grid mono">
+                            <div class="sim-pane">
+                                <div class="sim-title">⚡ CPU内部（制御＋演算）</div>
+                                <div class="reg-row" id="reg-pc"><span>プログラムカウンタ(PC)</span><strong>1番地</strong></div>
+                                <div class="reg-row" id="reg-ir"><span>命令レジスタ(IR)</span><strong>待機中</strong></div>
+                                <div class="reg-abc">
+                                    <div class="abc-cell" id="reg-a"><small>レジスタA</small><strong>-</strong></div>
+                                    <div class="abc-cell" id="reg-b"><small>レジスタB</small><strong>-</strong></div>
+                                    <div class="abc-cell" id="reg-c"><small>レジスタC</small><strong>-</strong></div>
+                                </div>
+                                <div class="alu-strip" id="alu-strip">🧮 加算器(ALU)：待機中</div>
+                            </div>
+
+                            <div class="sim-pane">
+                                <div class="sim-title">💾 主記憶装置(RAM)</div>
+                                <div class="ram-table" id="ram-table">
+                                    <div class="ram-row" data-addr="1"><span>1番地</span><b>読み出し(10→A)</b></div>
+                                    <div class="ram-row" data-addr="2"><span>2番地</span><b>読み出し(11→B)</b></div>
+                                    <div class="ram-row" data-addr="3"><span>3番地</span><b>加算(A+B→C)</b></div>
+                                    <div class="ram-row" data-addr="4"><span>4番地</span><b>保存(C→12)</b></div>
+                                    <div class="ram-row" data-addr="5"><span>5番地</span><b>終了</b></div>
+                                    <div class="ram-row data-r" data-addr="10"><span>10番地</span><b>データ: 3</b></div>
+                                    <div class="ram-row data-r" data-addr="11"><span>11番地</span><b>データ: 5</b></div>
+                                    <div class="ram-row data-r" data-addr="12"><span>12番地</span><b id="ram-12-val">結果: ?</b></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cpu-ctrl-row">
+                            <button type="button" class="action-submit" id="btn-cpu-step">⚡ 1クロック進める（次の命令を実行）</button>
+                            <button type="button" class="mini-reset-btn" id="btn-cpu-reset">↺ 最初へ</button>
+                        </div>
+                    </div>
+
+                    <!-- 解体技師猫の脱力つぶやき -->
+                    <div class="lab-talk">
+                        <div class="avatar-ring sm">
+                            <img src="./anatomy_avatar.jpg" alt="解体技師猫" class="avatar-img">
+                            <span class="avatar-acc js-char-acc"></span>
+                        </div>
+                        <div class="lab-talk-txt" id="lab-mascot-msg">
+                            パーツを五大装置のどこに入るか仕分けるニャ！左の設計図がどんどん組み上がるニャ！
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右ペイン：工程ミッション＆操作コンソール -->
+                <div class="lab-right">
+                    <!-- STAGE 1 パネル -->
+                    <div class="ctrl-panel active" id="panel-stage-1">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">工程 1 / 4 // 五大装置仕分け</span>
+                                <strong>8パーツを五大装置へ仕分けて回路図を完成させよ！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                <strong>CPU ＝ 制御装置 ＋ 演算装置</strong>、<strong>記憶装置 ＝ 主記憶(RAM) ＋ 補助記憶(SSD/HDD)</strong> が超重要！
+                            </p>
+                        </div>
+
+                        <div class="sort-stage-card">
+                            <div class="sort-meta">
+                                <span>仕分け進捗：<strong id="s1-prog-txt" class="mono">0 / 8</strong></span>
+                                <span class="sort-sub">該当する装置ボタンをタップ！</span>
+                            </div>
+                            <div class="sort-current-box" id="s1-cur-part">⌨️ キーボード</div>
+                            <div class="sort-btn-grid">
+                                <button type="button" class="sort-pick-btn" data-cat="入力">📥 入力装置</button>
+                                <button type="button" class="sort-pick-btn" data-cat="出力">📤 出力装置</button>
+                                <button type="button" class="sort-pick-btn" data-cat="記憶">💾 記憶装置</button>
+                                <button type="button" class="sort-pick-btn" data-cat="演算">🧮 演算装置</button>
+                                <button type="button" class="sort-pick-btn" data-cat="制御">🎛️ 制御装置</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 2 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-2">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">工程 2 / 4 // データ＆制御フロー</span>
+                                <strong>「1+2を計算して画面表示」の6ステップを順番に並べよ！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                入力 → 制御装置が解読 → 主記憶から取出し → 演算 → 主記憶へ保存 → 出力の順にクリックしよう！
+                            </p>
+                        </div>
+
+                        <div class="flow-grid" id="s2-flow-grid"></div>
+                        <div class="flow-ctrl-row">
+                            <button type="button" class="mini-reset-btn" id="btn-s2-clear">↺ 選び直す</button>
+                            <button type="button" class="action-submit" id="btn-s2-check">⚙️ この順番で起動テスト！</button>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 3 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-3">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">工程 3 / 4 // 2026共通テスト本試験対応</span>
+                                <strong>4階層すべてタップ比較し、2026本試験 問1aを撃破せよ！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                左のピラミッドで<strong>①レジスタ〜④補助記憶の4段すべて</strong>をクリックして、速度・容量・揮発性の違いを確かめよう！
+                            </p>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row"><label>⚡ キャッシュメモリの役割（2024進研模試）</label></div>
+                            <div class="checker-readout">
+                                CPUは超高速・主記憶(RAM)は遅いため、間に<strong>L1→L2→L3キャッシュ</strong>を置いて待ち時間を減らす！
+                            </div>
+                        </div>
+
+                        <div class="check-card">
+                            <div class="check-q" id="s3-quiz-q">🔒 まず左の記憶階層ピラミッド4段をすべてクリックして確認しよう！（1/4）</div>
+                            <div class="check-opts" id="s3-quiz-opts"></div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 4 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-4">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">工程 4 / 4 // CPUクロック動作(教科書p.23)</span>
+                                <strong>5クロック実行して「プログラムカウンタ」の役割を見抜け！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                左の <code>⚡ 1クロック進める</code> を5回押し、主記憶12番地に結果 <code>8</code> が書き込まれる瞬間を目撃しよう！
+                            </p>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row"><label>📋 クロック実行トレース解説</label></div>
+                            <div class="checker-readout" id="s4-trace-log">
+                                「⚡ 1クロック進める」を押すと、プログラムカウンタ(PC)が指す番地の命令を順番に取り出して実行するぞ！
+                            </div>
+                        </div>
+
+                        <div class="check-card">
+                            <div class="check-q" id="s4-quiz-q">🔒 まず左のCPUボードで「⚡ 1クロック進める」を5回押して 3+5=8 を完了させよう！</div>
+                            <div class="check-opts" id="s4-quiz-opts"></div>
+                        </div>
+                    </div>
+
+                    <div class="stage-footer-bar">
+                        <button type="button" class="footer-nav-btn" id="btn-prev-stage">◀ 前の工程</button>
+                        <button type="button" class="footer-nav-btn primary" id="btn-next-stage">工程 2 へ進む ▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 3. クリア＆認定免許証画面 ========== -->
+        <section id="screen-clear" class="screen">
+            <div class="clear-wrap">
+                <div class="clear-top-grid">
+                    <div class="clear-banner-col">
+                        <img src="./computer_victory.png" alt="解体技師猫と完成ロボのクリア祝賀" class="clear-hero-img">
+                        <div class="clear-quote">
+                            「五大装置もCPUクロックも全部解体できたニャ…名誉技師トロフィーより今すぐコタツで14時間爆睡したいニャ…」
+                        </div>
+                        <div id="stamp-synced-chip" class="stamp-chip"></div>
+                    </div>
+                    <div class="clear-license-col">
+                        <div id="clear-license-slot"></div>
+                    </div>
+                </div>
+
+                <div class="clear-actions-row">
+                    <button type="button" class="quick-btn gold" id="btn-clear-mock">📋 共通テスト演習(2類題)に挑戦！</button>
+                    <button type="button" class="quick-btn pink" id="btn-clear-redpen">🖍️ 勘違い答案・赤ペン添削</button>
+                    <button type="button" class="quick-btn cyan" id="btn-clear-speed">⚡ 60秒スピード検定</button>
+                    <button type="button" class="quick-btn lime" id="btn-clear-back">🔁 工場に戻って再解体</button>
+                </div>
+
+                <div id="clear-karte-slot"></div>
+                <div id="clear-passcode-slot"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="./lego-ui.js"></script>
+    <script src="./lego-suite.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
